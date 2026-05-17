@@ -1,0 +1,47 @@
+﻿<Page x:Class="ObuvApp.ProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:ObuvApp"
+      xmlns:uc="clr-namespace:ObuvApp.UserControls"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ProductPage" Background="White">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="8" x:Name="MainPanel">
+            <Button x:Name="AddButton" Content="Добавить" Width="80" Height="25" Margin="0, 0, 8, 0" Click="AddButton_Click"/>
+            <TextBlock Text="Поиск:" FontFamily="16" VerticalAlignment="Center"/>
+            <TextBox FontSize="16" Width="150" Height="25" VerticalContentAlignment="Center" x:Name="SearchTB" Margin="8, 0, 12, 0" TextChanged="SearchTB_TextChanged"/>
+            <TextBlock Text="Сортировка:" FontFamily="16" VerticalAlignment="Center"/>
+            <ComboBox FontSize="14" Width="150" Height="25" VerticalContentAlignment="Center" x:Name="SortCB" Margin="8, 0, 12, 0" SelectedIndex="0" SelectionChanged="SortType_SelectionChanged">
+                <ComboBoxItem Content="Без сортировки"/>
+                <ComboBoxItem Content="Количество на складке (по возрастанию)"/>
+                <ComboBoxItem Content="Количество на складке (по убыванию)"/>
+            </ComboBox>
+            <TextBlock Text="Поставщик:" FontFamily="16" VerticalAlignment="Center"/>
+            <ComboBox FontSize="14" Width="150" Height="25" VerticalContentAlignment="Center" x:Name="SupplierCB" Margin="8, 0, 12, 0" SelectionChanged="SortType_SelectionChanged" DisplayMemberPath="Наименование_поставщика"/>
+        </StackPanel>
+        <ScrollViewer x:Name="ListSV" HorizontalScrollBarVisibility="Auto" Grid.Row="1">
+            <ItemsControl x:Name="ProductList" Margin="8" ContextMenuOpening="ProductList_ContextMenuOpening">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <uc:ProductItemList>
+                            <uc:ProductItemList.ContextMenu>
+                                <ContextMenu>
+                                    <MenuItem Header="Редактировать" Click="Edit_MenuClick" FontSize="14"/>
+                                    <MenuItem Header="Удалить" Click="Delete_MenuClick" FontSize="14"/>
+                                </ContextMenu>
+                            </uc:ProductItemList.ContextMenu>
+                        </uc:ProductItemList>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>

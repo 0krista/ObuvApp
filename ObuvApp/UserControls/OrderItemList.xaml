@@ -1,0 +1,43 @@
+﻿<UserControl x:Class="ObuvApp.UserControls.OrderItemList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ObuvApp"
+             mc:Ignorable="d" 
+             d:DesignHeight="200" d:DesignWidth="800">
+    <UserControl.Resources>
+        <local:StatusConverter x:Key="StatusConverter"/>
+    </UserControl.Resources>
+    
+    <Border BorderBrush="Black" BorderThickness="3" Margin="8" CornerRadius="1">
+        <Grid Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Border BorderBrush="Black" BorderThickness="1" Margin="0, 0, 12, 0" CornerRadius="1" Padding="8">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock FontSize="18">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="{Binding Артикул, StringFormat=Артикул заказа: {0}}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Артикул}" Value="">
+                                        <Setter Property="Text" Value="Артикул заказа: Продукты не привязаны"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <TextBlock Text="{Binding статус_заказа, Converter={StaticResource StatusConverter}}" FontSize="16"/>
+                    <TextBlock Text="{Binding Места_доставки.Адресс}" FontSize="16"/>
+                    <TextBlock Text="{Binding дата_заказа, StringFormat=dd.MM.yyyy}" FontSize="16"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="3">
+                <TextBlock FontSize="18" HorizontalAlignment="Center" VerticalAlignment="Center" Text="{Binding дата_доставки, StringFormat=dd.MM.yyyy}"/>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2d384bbe9e314041a854654d8d85587a" Name="Diagram1">
+        <EntityTypeShape EntityType="ShoessModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Детали_заказов" Width="1.5" PointX="5.25" PointY="2.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Единицы" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Заказы" Width="1.5" PointX="3" PointY="14" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Категории" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Места_доставки" Width="1.5" PointX="0.75" PointY="12.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Пользователи" Width="1.5" PointX="0.75" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Поставщики" Width="1.5" PointX="0.75" PointY="7.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Продукты" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Производители" Width="1.5" PointX="0.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="ShoessModel.Роли" Width="1.5" PointX="1.5" PointY="18.75" IsExpanded="true" />
+        <AssociationConnector Association="ShoessModel.FK_Детали_заказов_Заказы" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoessModel.FK_Детали_заказов_Продукты" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoessModel.FK_Продукты_Единицы" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoessModel.FK_Заказы_Места_доставки" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoessModel.FK_Заказы_Пользователи" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoessModel.FK_Продукты_Категории" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoessModel.FK_Пользователи_Роли" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoessModel.FK_Продукты_Поставщики" ManuallyRouted="false" />
+        <AssociationConnector Association="ShoessModel.FK_Продукты_Производители" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

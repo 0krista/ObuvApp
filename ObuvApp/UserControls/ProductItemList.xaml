@@ -1,0 +1,71 @@
+﻿<UserControl x:Class="ObuvApp.UserControls.ProductItemList"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ObuvApp.UserControls"
+             xmlns:main="clr-namespace:ObuvApp"
+             mc:Ignorable="d" 
+             d:DesignHeight="200" d:DesignWidth="800">
+    <UserControl.Resources>
+        <main:ImageConverter x:Key="ImgConverter"/>
+        <main:DiscountCalculateConverter x:Key="DiscountConverter"/>
+    </UserControl.Resources>
+    <Border BorderBrush="Black" BorderThickness="3" Margin="8">
+        <Grid Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="100"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" BorderBrush="Black" BorderThickness="3">
+                <Image>
+                    <Image.Style>
+                        <Style TargetType="Image">
+                            <Setter Property="Source" Value="{Binding Изображение, Converter={StaticResource ImgConverter}}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Изображение}" Value="">
+                                    <Setter Property="Source" Value="/Resources/placeholder.png"/>
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding Изображение}" Value="{x:Null}">
+                                    <Setter Property="Source" Value="/Resources/placeholder.png"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Image.Style>
+                </Image>
+            </Border>
+            <Border Margin="8, 0, 0, 0" BorderBrush="Black" BorderThickness="1" Grid.Column="1" CornerRadius="1" Padding="5">
+                <StackPanel Orientation="Vertical">
+                    <TextBlock FontSize="18">
+                        <Run Text="{Binding Категории.Название_категории}"/>
+                        <Run Text="|"/>
+                        <Run Text="{Binding Название_продукта}"/>
+                    </TextBlock>
+                    <TextBlock FontSize="16" Text="{Binding Описание_, StringFormat=Описание товара: {0}}"/>
+                    <TextBlock FontSize="16" Text="{Binding Производители.Наименование_производителя, StringFormat=Производитель: {0}}"/>
+                    <TextBlock FontSize="16" Text="{Binding Поставщики.Наименование_поставщика, StringFormat=Поставщик: {0}}"/>
+                    <TextBlock FontSize="16">
+                        <Run Text="Цена:"/>
+                        <Run Text="{Binding Цена, StringFormat={}{0} руб.}" Foreground="Red" TextDecorations="Strikethrough"/>
+                        <Run Text="{Binding PriceAfterDiscount, Mode=OneWay, StringFormat={}{0} руб.}"/>
+                    </TextBlock>
+                    <TextBlock FontSize="16" Text="{Binding Единицы.Название_единицы, StringFormat=Единица измерения: {0}}"/>
+                    <TextBlock FontSize="16" Text="{Binding Кол_во_на_складе, StringFormat=Количество на складе: {0}}"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" BorderBrush="Black" BorderThickness="3">
+                <TextBlock TextAlignment="Center" VerticalAlignment="Center" Text="{Binding Активная_Скидка, StringFormat=-{0:P0}}" FontSize="24"/>
+            </Border>
+        </Grid>
+        <Border.Style>
+            <Style TargetType="Border">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Активная_Скидкка, Converter={StaticResource DiscountConverter}}" Value="True">
+                        <Setter Property="Background" Value="#00FA9A"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+        </Border.Style>
+    </Border>
+</UserControl>
